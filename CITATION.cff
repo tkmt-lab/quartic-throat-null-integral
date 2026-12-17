@@ -1,0 +1,33 @@
+{
+  "cff-version": "1.2.0",
+  "type": "software",
+  "message": "Cite the article and exact supporting-code version.",
+  "title": "Sign change of the affine null-energy integral across a quartic wormhole throat",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Takimoto",
+      "given-names": "Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "Apache-2.0",
+  "preferred-citation": {
+    "type": "article",
+    "title": "Sign change of the affine null-energy integral across a quartic wormhole throat",
+    "authors": [
+      {
+        "family-names": "Takimoto",
+        "given-names": "Tatsuhiko"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "date-released": "2026-12-17",
+    "year": 2026,
+    "month": 12,
+    "url": "https://github.com/tkmt-lab/quartic-throat-null-integral"
+  },
+  "date-released": "2026-12-17",
+  "repository-code": "https://github.com/tkmt-lab/quartic-throat-null-integral"
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Sign change of the affine null-energy integral across a quartic wormhole throat",
+  "version": "1.0.0",
+  "article_and_claims": {
+    "claims.json": "e27369bc749b17c40dbc21651f743474f926eb1360b06c770d205f073f3ba195",
+    "paper.tex": "125a5e6746b3e25e305da4b640633aa4420a678c1787c286e51f70c86272e89d",
+    "paper.pdf": "e63a395ccea7655ddf7ebbad3cc7d52254af3937f0862953c3e76a477b62e6f8"
+  },
+  "witnesses": {
+    "certificates/left/certificate.json": "bb825e67e6bac2c9c4ebedbf96bd0b406838094aeb33c83afbe8bf6dfef2363d",
+    "certificates/right/certificate.json": "6a74e8945ce39682682f1341c75e5699d514c65901f82cbdb6e53d4fe5dec2c2"
+  },
+  "build": "Tectonic 0.17.0 (XeTeX), Latin Modern and Computer Modern, A4, 6 pages",
+  "reproduction": "Run python3 -B check_packet.py and python3 -OB check_packet.py from the repository root to verify MANIFEST.sha256, Table 1 in paper.tex, certificates, and full quadrature replay. A PDF rebuild can have a different hash."
+}

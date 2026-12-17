@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\DeclareMathSizes{10}{10}{8}{6}
+\usepackage[hmargin=23mm,vmargin=22mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,64,94}
+\definecolor{second}{RGB}{152,65,25}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Sign change of the affine null-energy integral across a quartic wormhole throat},
+            pdfauthor={Tatsuhiko Takimoto}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\texttt{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\setlength{\textfloatsep}{14pt plus 2pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+
+\title{Sign change of the affine null-energy integral\\across a quartic wormhole throat}
+\author{Tatsuhiko Takimoto\\[3pt]\small Independent researcher}
+\date{\small Version 1.0.0}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We fix the $m=4$ ultrastatic generalized Ellis--Bronnikov spacetime in geometrized units $G=c=1$ with unit throat radius, where the areal radius at signed proper distance $\ell\in\R$ is $r(\ell)=(1+\ell^4)^{1/4}$.
+For complete equatorial null geodesics crossing the throat with conserved energy $E=1$ and impact parameter $b=\lvert L\rvert/E$ in the closed interval $D=[0,99/100]$, we study the complete affine null-energy integral of the total stress tensor,
+\[
+  I(b)=8\pi\int_{-\infty}^{\infty}T_{\mu\nu}k^\mu k^\nu\,d\lambda.
+\]
+We prove that the density per unit $\ell$, including the affine weight $d\lambda/d\ell=(1-b^2/r^2)^{-1/2}$, has a strictly positive derivative with respect to $x=b^2$ at every $\ell\in\R$ and is uniformly dominated by an integrable function on $D$.
+Consequently $J(x)=I(\sqrt{x})$ satisfies $J'(x)>0$ on $[0,(99/100)^2]$, so $I$ is continuous and strictly increasing on $D$ with $I'_+(0)=0$ and $I'(b)=2bJ'(b^2)>0$ for $0<b\le 99/100$.
+Certified rational interval enclosures over two compact charts covering the full real line establish $I(9483/10000)<0<I(9487/10000)$.
+Hence $I$ has a unique zero $\beta\in D$, this zero is simple ($I'(\beta)>0$) and satisfies $9483/10000<\beta<9487/10000$, and the rays in $D$ with negative complete affine null-energy integral are precisely those with $0\le b<\beta$.
+Whether rays on the positive side ($b>\beta$) are achronal is not addressed in this paper, and no claim is made outside $D$.
+\end{abstract}
+
+\section{Introduction}
+
+In the generalized Ellis--Bronnikov family of ultrastatic Lorentzian wormholes, varying the even throat exponent $m\ge 2$ changes how the stress-energy tensor behaves near the throat while preserving spherical symmetry and asymptotic flatness.
+For the four-dimensional $m=4$ geometry, Sharma and Ghosh~\cite{SharmaGhosh2021} give the explicit pointwise radial and tangential null energy condition (NEC) components (Table~I of~\cite{SharmaGhosh2021}), providing the local building blocks for arbitrary null contractions.
+Dutta Roy, Aneesh and Kar~\cite{DuttaRoy2020} split the supporting matter into a phantom scalar plus an additional matter component and show that, after removing the phantom scalar, the remaining matter contributes a positive radial integral along a complete radial null geodesic through the $m=4$ throat.
+For any smooth, positive, nonconstant areal radius $R(\ell)$ with $R'(\ell)/R(\ell)\to 0$ at both asymptotic ends of an ultrastatic wormhole, Lobo, Rodrigues and R\'ois~\cite{Lobo2026} show that the complete radial affine integral of the total stress tensor is strictly negative, which fixes the sign at $b=0$.
+Cunha, Muniz, Borralho and Alencar~\cite{Cunha2026} vary a geometric deformation parameter and locate a zero of the total radial null projection integrated over the spatial slice with shell volume measure $4\pi r^2\,d\ell$.
+
+Here we keep the $m=4$ background metric and its total stress tensor fixed and vary instead the angular momentum of a single complete null geodesic crossing from one asymptotic end to the other.
+Because the integral is taken along the ray with affine measure $d\lambda$, the impact parameter $b=\lvert L\rvert/E$ enters both the null projection $T_{\mu\nu}k^\mu k^\nu$ (increasing the weight of the tangential pressure, which is positive at the throat) and the affine weight $d\lambda/d\ell$.
+Our main result determines the exact sign structure of $I(b)$ on $D=[0,99/100]$.
+
+\begin{theorem}\label{thm:main}
+Let $r(\ell)=(1+\ell^4)^{1/4}$ define the $m=4$ ultrastatic generalized Ellis--Bronnikov spacetime with unit throat radius, and let $I(b)=8\pi\int_{\R}T_{\mu\nu}k^\mu k^\nu\,d\lambda$ be the complete affine null-energy integral along an equatorial null geodesic crossing the throat with conserved energy $E=1$ and impact parameter $b\in D=[0,99/100]$.
+Then:
+\begin{enumerate}
+  \item $I$ is continuous and strictly increasing on $D$, with right derivative $I'_+(0)=0$ and derivative $I'(b)>0$ for every $b\in(0,99/100]$ (taken as the left derivative at $b=99/100$).
+  \item $I$ has a unique zero $\beta\in D$. This zero is simple ($I'(\beta)>0$) and satisfies
+  \[
+    \frac{9483}{10000}<\beta<\frac{9487}{10000}.
+  \]
+  \item For $b\in D$, $I(b)<0$ on $[0,\beta)$, $I(\beta)=0$, and $I(b)>0$ on $(\beta,99/100]$.
+  In particular, the rays in $D$ whose complete affine null-energy integral $I(b)$ is negative are precisely those with $0\le b<\beta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope]
+The averaged null energy condition (ANEC) is commonly imposed on \emph{achronal} complete null geodesics.
+Theorem~\ref{thm:main} evaluates the complete affine integral $I(b)$ for crossing rays in $D=[0,99/100]$ and does not address whether rays with $b>\beta$ are achronal.
+The restriction to $D=[0,99/100]$ reflects the uniform denominator bound used in Section~\ref{sec:derivative} and the verified certificate range; no claim is made about the sign, root count, or simplicity of $I(b)$ for $b\notin D$ (in particular near the photon-sphere limit $b\uparrow 1$ or for turning rays $b>1$), nor for other throat exponents $m\neq 4$.
+\end{remark}
+
+\section{Metric and affine null-energy integral}\label{sec:model}
+
+We use signature $(-+++)$, geometrized units $G=c=1$, and vanishing cosmological constant $\Lambda=0$.
+In terms of the signed proper distance $\ell\in\R$, the $m=4$ ultrastatic generalized Ellis--Bronnikov line element is
+\begin{equation}\label{eq:metric}
+  ds^2=-dt^2+d\ell^2+r(\ell)^2\,d\Omega^2,\qquad r(\ell)=(1+\ell^4)^{1/4}.
+\end{equation}
+Consider a future-directed equatorial ($\theta=\pi/2$) null geodesic parametrized by an affine parameter $\lambda$, with tangent $k^\mu=dx^\mu/d\lambda$ and overdots denoting $d/d\lambda$.
+Staticity and axial symmetry conserve $E=\dot t$ and $L=r^2\dot\phi$.
+We normalize $E=1$, set $b=\lvert L\rvert/E\in D=[0,99/100]$, and orient the ray so that $\ell$ increases with $\lambda$.
+
+Define
+\[
+  v(\ell)=\frac{1}{r(\ell)^2}=\frac{1}{\sqrt{1+\ell^4}},\qquad
+  q(\ell,b)=b^2 v(\ell),\qquad
+  w(\ell,b)=\sqrt{1-q(\ell,b)}.
+\]
+The null condition $-1+\dot\ell^2+r^2\dot\phi^2=0$ yields $\dot\ell=w(\ell,b)$.
+Since $0<v(\ell)\le 1$ and $b\le 99/100$, we have
+\begin{equation}\label{eq:w-bound}
+  \frac{199}{10000}=1-\left(\frac{99}{100}\right)^2 \le w(\ell,b)^2 \le 1
+  \qquad\text{for all }(\ell,b)\in\R\times D.
+\end{equation}
+Hence every ray with $b\in D$ crosses the throat in finite affine parameter and has infinite affine length toward both $\ell\to-\infty$ and $\ell\to+\infty$ because $d\lambda=d\ell/w(\ell,b)\ge d\ell$.
+
+Write primes for $d/d\ell$ and define
+\[
+  P(\ell)=\frac{r''(\ell)}{r(\ell)}=\frac{3\ell^2}{(1+\ell^4)^2},\qquad
+  K(\ell)=\frac{1-r'(\ell)^2}{r(\ell)^2}.
+\]
+With the unit-sphere metric $\gamma_{ij}$, the nonvanishing mixed connection coefficients coupling $\ell$ and the angular coordinates are $\Gamma^\ell_{ij}=-r r'\gamma_{ij}$ and $\Gamma^i_{\ell j}=(r'/r)\delta^i_j$.
+Contracting the curvature in the natural orthonormal frame $(e_{\hat t},e_{\hat\ell},e_{\hat\theta},e_{\hat\phi})$ yields the diagonal Ricci components
+\[
+  R_{\hat\mu\hat\nu}=\operatorname{diag}\bigl(0,\,-2P,\,K-P,\,K-P\bigr).
+\]
+In this frame the null tangent has components $k^{\hat\mu}=(1,w,0,\pm b/r)$.
+Since $g_{\mu\nu}k^\mu k^\nu=0$, the trace term in Einstein's equation drops out and
+\[
+  8\pi T_{\mu\nu}k^\mu k^\nu
+  = R_{\mu\nu}k^\mu k^\nu
+  = -2P w^2 + (K-P)q
+  = -2P + (P+K)q.
+\]
+Substituting $d\lambda=d\ell/w$ and using the evenness of $r(\ell)$, $P(\ell)$, and $K(\ell)$ in $\ell$, we obtain
+\begin{equation}\label{eq:integral}
+  F(\ell,b)=\frac{-2P(\ell)+\bigl(P(\ell)+K(\ell)\bigr)q(\ell,b)}{w(\ell,b)},\qquad
+  I(b)=\int_{-\infty}^{\infty}F(\ell,b)\,d\ell
+      =2\int_{0}^{\infty}F(\ell,b)\,d\ell.
+\end{equation}
+The factor of $2$ accounts for the two symmetric halves ($\ell\le 0$ and $\ell\ge 0$) of the single complete ray.
+For a radial ray ($b=0$, $q=0$), $F(\ell,0)=-2P(\ell)\le 0$ with strict inequality for $\ell\neq 0$.
+At the throat $\ell=0$, however, $P(0)=0$ and $K(0)=1$, so $F(0,b)=b^2/\sqrt{1-b^2}>0$ whenever $b>0$.
+
+\section{Strict monotonicity in the squared impact parameter}\label{sec:derivative}
+
+Set $x=b^2\in [0,(99/100)^2]$, $J(x)=I(\sqrt{x})$, and $f(\ell,x)=F(\ell,\sqrt{x})$.
+Since $q=x v$, differentiating $f$ with respect to $x$ at fixed $\ell\in\R$ gives
+\begin{equation}\label{eq:fx}
+  f_x(\ell,x)
+  = \frac{(P+K)v(1-xv) + \frac{1}{2}v\bigl[-2P+(P+K)xv\bigr]}{(1-xv)^{3/2}}
+  = \frac{v\bigl[K-\tfrac{1}{2}(P+K)xv\bigr]}{(1-xv)^{3/2}}.
+\end{equation}
+
+\begin{lemma}\label{lem:pointwise}
+For every $\ell\in\R$ and every $x\in[0,(99/100)^2]$, we have $v(\ell)\bigl(P(\ell)+K(\ell)\bigr)\le 2K(\ell)$, and consequently
+\[
+  f_x(\ell,x)\ge \frac{(1-x)v(\ell)K(\ell)}{(1-xv(\ell))^{3/2}}>0.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $s=\ell^2/r(\ell)^2=\ell^2/\sqrt{1+\ell^4}\in[0,1)$.
+Then $v^2=1-s^2$, $r'(\ell)=\ell^3/(1+\ell^4)^{3/4}=s^{3/2}$ for $\ell\ge 0$ (and $r'(\ell)^2=s^3$ for all $\ell\in\R$), so
+\[
+  K = v(1-s^3) > 0,\qquad
+  P = \frac{3\ell^2}{(1+\ell^4)^2} = 3 s v^3 = 3 s v (1-s^2).
+\]
+Dividing $P+K$ by $K=v(1-s)(1+s+s^2)$ gives
+\[
+  \frac{P+K}{K}
+  = 1 + \frac{3s(1+s)}{1+s+s^2}
+  = \frac{1+4s+4s^2}{1+s+s^2}
+  = \frac{(1+2s)^2}{1+s+s^2}.
+\]
+We use two exact polynomial identities:
+\begin{align*}
+  (5-3s)^2 - 16v^2 &= (5-3s)^2 - 16(1-s^2) = 25s^2-30s+9 = (5s-3)^2 \ge 0,\\
+  8(1+s+s^2) - (5-3s)(1+2s)^2 &= 12s^3-3s+3 = 3(1+s)(2s-1)^2 \ge 0.
+\end{align*}
+Since $5-3s>0$ on $[0,1)$, the first identity implies $4v\le 5-3s$.
+Multiplying by $(1+2s)^2>0$ and applying the second identity gives
+\[
+  4v(1+2s)^2 \le (5-3s)(1+2s)^2 \le 8(1+s+s^2),
+\]
+and dividing by $4(1+s+s^2)$ yields $v(P+K)/K\le 2$, i.e.\ $v(P+K)\le 2K$.
+Hence in~\eqref{eq:fx},
+\[
+  K-\tfrac{1}{2}(P+K)xv \ge K - x K = (1-x)K.
+\]
+Since $1-x\ge 199/10000>0$, $v>0$, $K>0$, and $1-xv\ge 199/10000>0$, the claim follows.
+\end{proof}
+
+\begin{proposition}\label{prop:monotone}
+The function $J$ is continuously differentiable on $[0,(99/100)^2]$ with
+\[
+  J'(x)=\int_{-\infty}^{\infty} f_x(\ell,x)\,d\ell > 0
+  \qquad\text{for all }x\in[0,(99/100)^2],
+\]
+using one-sided derivatives at the endpoints.
+Consequently, $I(b)=J(b^2)$ is continuous and strictly increasing on $D=[0,99/100]$, with
+\begin{equation}\label{eq:I-deriv}
+  I'_+(0)=0,\qquad
+  I'(b)=2bJ'(b^2)>0\quad (0<b\le 99/100),
+\end{equation}
+where the derivative at $b=99/100$ is the left derivative.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:w-bound}, the denominator satisfies $1-xv\ge 199/10000$ uniformly on $\R\times[0,(99/100)^2]$.
+For $\lvert\ell\rvert\ge 1$, we have $v=(1+\ell^4)^{-1/2}\le \ell^{-2}$, $1-s=v^2/(1+s)\le \ell^{-4}$, and therefore
+\[
+  K=v(1-s)(1+s+s^2)\le 3\ell^{-6},\qquad
+  P=\frac{3\ell^2}{(1+\ell^4)^2}\le 3\ell^{-6}.
+\]
+Thus $\lvert f(\ell,x)\rvert \le C_1\lvert\ell\rvert^{-6}$ and $\lvert f_x(\ell,x)\rvert \le C_2\lvert\ell\rvert^{-8}$ for $\lvert\ell\rvert\ge 1$ with constants $C_1,C_2$ independent of $x\in[0,(99/100)^2]$.
+On $[-1,1]\times[0,(99/100)^2]$, both $f$ and $f_x$ are continuous and hence uniformly bounded.
+By the mean value theorem, difference quotients of $f(\ell,\cdot)$ are dominated by the same integrable majorant as $f_x$.
+Dominated convergence therefore gives $J'(x)=\int_{\R}f_x(\ell,x)\,d\ell$, with one-sided limits at the endpoints, and Lemma~\ref{lem:pointwise} implies $J'(x)>0$.
+
+Since $J$ is strictly increasing on $[0,(99/100)^2]$ and $b\mapsto b^2$ is strictly increasing on $D$, $I$ is continuous and strictly increasing on $D$.
+At $b=0$,
+\[
+  I'_+(0)=\lim_{h\downarrow 0} h\,\frac{J(h^2)-J(0)}{h^2} = 0\cdot J'_+(0) = 0,
+\]
+while for $0<b\le 99/100$ the chain rule gives $I'(b)=2bJ'(b^2)>0$ (with the left derivative at $b=99/100$).
+\end{proof}
+
+Notice that the uniform lower bound~\eqref{eq:w-bound} relies on restricting to $D=[0,99/100]$; we do not extend Proposition~\ref{prop:monotone} or claim any sign behavior outside $D$.
+
+\section{Existence, uniqueness, simplicity, and bracket of the zero}\label{sec:root}
+
+Set $a=9481/10000$ and $c=9489/10000$, and consider the two quarter points of $[a,c]$,
+\[
+  p=\frac{3a+c}{4}=\frac{9483}{10000},\qquad
+  s=\frac{a+3c}{4}=\frac{9487}{10000}.
+\]
+Both $p$ and $s$ belong to $D=[0,99/100]$.
+In Appendix~\ref{app:charts}--\ref{app:quartiles} we split the half-ray $\ell\ge 0$ at $\ell=1$ into two compact charts $t\in[0,1]$, enclosing the entire infinite tail $\ell\in[1,\infty)$ inside the outer chart $t=1/\ell$, and evaluate outward-rounded rational interval sums on the dyadic lattice $2^{-48}$ with $n=8192$ equal cells per chart.
+This produces the rigorous bounds (Table~\ref{tab:enclosures})
+\[
+  I(p) \le -\frac{1774277048967201}{2^{60}} < 0,
+  \qquad
+  I(s) \ge \frac{1714455932428921}{2^{60}} > 0.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part~(1) is Proposition~\ref{prop:monotone}.
+Since $I$ is continuous on $[p,s]\subset D$ and satisfies $I(p)<0<I(s)$, the intermediate value theorem yields a zero $\beta\in(p,s)$, i.e.\ $9483/10000<\beta<9487/10000$.
+Strict increase of $I$ on $D$ implies that $\beta$ is the unique zero of $I$ in $D$, and that $I(b)<0$ for $b\in[0,\beta)$ and $I(b)>0$ for $b\in(\beta,99/100]$.
+Since $p>0$, $\beta$ is an interior point of $(0,99/100)$ and~\eqref{eq:I-deriv} yields the ordinary derivative $I'(\beta)=2\beta J'(\beta^2)>0$, so $\beta$ is simple.
+This establishes Parts~(2) and~(3).
+\end{proof}
+
+The quarter-point bracket $(9483/10000,9487/10000)$ has width $1/2500=4\times 10^{-4}$, halving the width $1/1250$ of the outer bracket $(9481/10000,9489/10000)$.
+
+\section{Scope of verification and AI assistance}\label{sec:verification}
+
+The proof of Theorem~\ref{thm:main} combines the analytic monotonicity argument of Sections~\ref{sec:model}--\ref{sec:derivative} with the exact rational interval computation in Appendices~\ref{app:charts}--\ref{app:quartiles}.
+The accompanying code package independently replays all four interval enclosures in Table~\ref{tab:enclosures} from first principles using Python exact integer and rational arithmetic (\texttt{quadrature.py} and \texttt{check\_packet.py}, passing identically under \texttt{python3 -B} and \texttt{python3 -OB}).
+In addition, the uniqueness and simplicity of the zero of $I$ on $D=[0,99/100]$ inside the wider bracket $(9481/10000,9489/10000)$ was formalized and checked in Lean~4.35.0 using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Bridging the two-chart rational interval density directly to the Lean physical integral definition remains outside the Lean formalization and is established analytically in Appendix~\ref{app:charts}.
+Details of the machine-checked outputs and file hashes are collected in \texttt{VERIFICATION-RECORD.md} and \texttt{claims.json}.
+
+\paragraph{AI assistance.}
+This manuscript is a preprint.
+AI systems assisted with literature searches, formalization and verification checks, independent replay code, and drafting of the prose and LaTeX source.
+The author reviewed the mathematical statements, scope caveats, and correspondence between the text and the verified outputs, and takes full responsibility for the work.
+
+\appendix
+
+\section{Two-chart rational interval enclosure}\label{app:charts}
+
+Split the positive half-ray $\ell\in[0,\infty)$ in~\eqref{eq:integral} at $\ell=1$.
+Use $t=\ell\in[0,1]$ on the inner chart ($h=i$) and $t=1/\ell\in[0,1]$ on the outer chart ($h=o$), with $d\ell=-dt/t^2$.
+Set $A(t)=1+t^4$ and $H(t)=A(t)^{-1/2}$, and define
+\begin{equation}\label{eq:chart-density}
+  f_h(t,b)=\frac{(P_h+K_h)q_h-2P_h}{\sqrt{1-q_h}},\qquad h\in\{i,o\},
+\end{equation}
+where the chart coefficients absorb the absolute Jacobian $\lvert d\ell/dt\rvert$:
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Chart $h$ & $q_h$ & $P_h$ & $K_h$ \\
+\midrule
+Inner ($i$) & $b^2 H$ & $3t^2/A^2$ & $\bigl(1-(t^2 H)^3\bigr)H$ \\
+Outer ($o$) & $b^2 t^2 H$ & $3t^4/A^2$ & $\bigl(1-H^3\bigr)H$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On the inner chart, $f_i(t,b)=F(t,b)$.
+On the outer chart, for $t>0$ we have $r(1/t)=(1+t^{-4})^{1/4}=t^{-1}A^{1/4}$, so $v(1/t)=t^2 H$, $P(1/t)=3t^6/A^2$, and $K(1/t)=t^2 H(1-H^3)$.
+Multiplying by the Jacobian $1/t^2$ yields $f_o(t,b)=F(1/t,b)/t^2$ for $t>0$.
+At $t=0$, $P_o=K_o=q_o=0$, so $f_o(0,b)=0$ continuously and the first outer cell $[0,1/n]$ includes the entire infinite tail $\ell\in[n,\infty)$.
+Therefore
+\[
+  I(b)=2\int_0^1 \bigl(f_i(t,b)+f_o(t,b)\bigr)\,dt.
+\]
+
+Fix a positive integer $n$ and the dyadic grid scale $S=2^{48}$.
+We partition $[0,1]$ into $n$ closed cells $[j/n,(j+1)/n]$ ($0\le j<n$).
+Every elementary interval operation (addition, subtraction, multiplication, reciprocal of a strictly positive interval, and square root via integer \texttt{isqrt}) rounds lower endpoints down and upper endpoints up onto $\mathbb{Z}/S$.
+Summing the resulting integer endpoint pairs over all $j$ and both charts $h\in\{i,o\}$ gives integers $M^-,M^+$.
+By monotonicity of integration, cell width $1/n$, and the half-ray factor $2$,
+\begin{equation}\label{eq:enclosure}
+  \frac{2M^-}{nS} \le I(b) \le \frac{2M^+}{nS}.
+\end{equation}
+The exact rounding order is implemented in \texttt{quadrature.py}.
+
+\section{Quarter-point interval enclosures and boundary remarks}\label{app:quartiles}
+
+At $p=9483/10000$ and $s=9487/10000$, we evaluate~\eqref{eq:enclosure} with $S=2^{48}$ for $n=4096$ and $n=8192$ cells per chart.
+Table~\ref{tab:enclosures} reports the resulting exact rational bounds scaled to the common denominator $2^{60}$ (so each entry divided by $2^{60}$ is the exact bound on $I(b)$).
+
+\begin{table}[h]
+\centering
+\caption{Certified enclosures for $2^{60}I(b)$ at the quarter points of $[9481/10000,9489/10000]$ on the $2^{-48}$ grid ($n$ cells per chart).}
+\label{tab:enclosures}
+% BEGIN_INTERVAL_TABLE
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+$b$ & $n$ & Lower bound ($2^{60}I$) & Upper bound ($2^{60}I$) & Sign \\
+\midrule
+$9483/10000$ & $4096$ & $-15810151350948792$ & $2902387480728748$ & undecided \\
+$9483/10000$ & $8192$ & $-11130545669198517$ & $-1774277048967201$ & negative \\
+$9487/10000$ & $4096$ & $-2974769834891488$ & $15776236792348894$ & undecided \\
+$9487/10000$ & $8192$ & $1714455932428921$ & $11089958439250001$ & positive \\
+\bottomrule
+\end{tabular}
+% END_INTERVAL_TABLE
+\end{table}
+
+At $n=4096$, both enclosures straddle zero and leave the sign undecided.
+At $n=8192$, the upper bound at $p=9483/10000$ is strictly negative and the lower bound at $s=9487/10000$ is strictly positive.
+
+\begin{remark}[Boundary checks]
+Two boundary points clarify the hypotheses of Theorem~\ref{thm:main}:
+\begin{enumerate}
+  \item At the radial endpoint $b=0$, $J'_+(0)>0$ yet $I'_+(0)=0$. Strict monotonicity of $I$ on $D$ does not imply a strictly positive derivative at $b=0$; only for $b>0$ does $I'(b)=2bJ'(b^2)>0$ hold.
+  \item Strict inequalities at the quarter-point enclosures are essential for strict ordering: replacing the left $n=8192$ upper bound by $0$ would yield only $I(p)\le 0$ and would fail to exclude $\beta=p$; symmetrically, a lower bound of $0$ at $s$ would fail to exclude $\beta=s$.
+\end{enumerate}
+\end{remark}
+
+\begin{thebibliography}{4}
+
+\bibitem{DuttaRoy2020}
+P.~Dutta Roy, S.~Aneesh, and S.~Kar,
+\emph{Revisiting a family of wormholes: geometry, matter, scalar quasinormal modes and echoes},
+\arx{1910.08746v3} (2020), Eqs.~(16)--(18).
+
+\bibitem{SharmaGhosh2021}
+V.~Sharma and S.~Ghosh,
+\emph{Generalised Ellis--Bronnikov wormholes embedded in warped braneworld background and energy conditions},
+Eur.\ Phys.\ J.\ C \textbf{81} (2021), 1004,
+\DOI{10.1140/epjc/s10052-021-09789-z}, \arx{2111.07329v1}, Table~I.
+
+\bibitem{Lobo2026}
+F.~S.~N.~Lobo, M.~E.~Rodrigues, and G.~I.~R\'ois,
+\emph{Exact ultrastatic multi-throat wormholes: Geometry, energy conditions, and optical cavities},
+\arx{2611.24965v1} (2026), Eqs.~(25)--(30).
+
+\bibitem{Cunha2026}
+M.~S.~Cunha, C.~R.~Muniz, V.~H.~U.~Borralho, and G.~Alencar,
+\emph{Multi-throat generalized Ellis--Bronnikov wormholes with asymptotic string-cloud behavior},
+\arx{2611.19808v1} (2026), Eqs.~(116)--(125).
+
+\end{thebibliography}
+
+\end{document}

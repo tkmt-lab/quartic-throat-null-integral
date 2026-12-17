@@ -1,0 +1,22 @@
+{
+  "title": "Sign change of the affine null-energy integral across a quartic wormhole throat",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "publication_date": "2026-12-17",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "In the m=4 ultrastatic generalized Ellis-Bronnikov spacetime with unit throat radius r(l)=(1+l^4)^(1/4) and conserved energy E=1, we analyze the complete affine null-energy integral I(b)=8*pi*integral(T_{mu nu} k^mu k^nu d lambda) of the total stress tensor along equatorial crossing null geodesics with impact parameter b in D=[0, 99/100]. We prove that J(x)=I(sqrt(x)) has a strictly positive derivative everywhere on [0, (99/100)^2] via exact polynomial identities and uniform integrable domination, so I is strictly increasing on D with I'_+(0)=0 and I'(b)>0 for 0<b<=99/100. Certified outward-rounded rational interval quadrature over two compact charts covering the full real line proves I(9483/10000)<0<I(9487/10000), establishing a unique simple zero beta in (9483/10000, 9487/10000). Thus the rays in D with negative complete affine null-energy integral are precisely 0<=b<beta. Whether rays with b>beta are achronal is not addressed, and no claim is made outside D. AI systems assisted with literature searches, formalization and verification checks, independent replay code, and drafting. The article and data are licensed under CC BY 4.0, the software and CI under Apache-2.0.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/quartic-throat-null-integral",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

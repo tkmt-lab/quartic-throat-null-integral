@@ -1,0 +1,122 @@
+{
+  "model": "Complete equatorial crossing null geodesics in the m=4 ultrastatic generalized Ellis-Bronnikov spacetime with unit throat radius r(l)=(1+l^4)^(1/4) and conserved energy E=1. I(b) = 8*pi*integral(T_{mu nu} k^mu k^nu d lambda) is the full two-sided affine null-energy integral of the total stress tensor.",
+  "domain": "Impact parameter b in the closed interval D = [0, 99/100]. Endpoint derivatives are one-sided from inside D.",
+  "claims": [
+    {
+      "id": "C1",
+      "locations": [
+        "paper.tex#sec:model"
+      ],
+      "assumptions": "Any b in D = [0, 99/100], with r(l)=(1+l^4)^(1/4), P=r''/r, K=(1-r'^2)/r^2, v=r^-2, q=b^2*v, w=sqrt(1-q).",
+      "conclusion": "1 - q >= 199/10000 everywhere, so the ray crosses the throat and has infinite affine length at both ends. I(b) equals the integral over R of [-2P + (P+K)q]/w, which is twice the integral over [0, infinity).",
+      "evidence_type": "Null Ricci contraction, affine measure, reflection symmetry"
+    },
+    {
+      "id": "C2",
+      "locations": [
+        "paper.tex#sec:derivative",
+        "paper.tex#app:quartiles"
+      ],
+      "assumptions": "I(b) = J(b^2) for b in D = [0, 99/100], with right derivative at b=0 and left derivative at b=99/100.",
+      "conclusion": "J'(x) > 0 on [0, (99/100)^2] including one-sided endpoint derivatives; I is continuous and strictly increasing on D; I'_+(0) = 0 and I'(b) = 2b J'(b^2) > 0 for 0 < b <= 99/100.",
+      "evidence_type": "Pointwise algebraic positivity of f_x, uniform integrable domination, dominated convergence, chain rule"
+    },
+    {
+      "id": "C3",
+      "locations": [
+        "paper.tex#sec:root",
+        "paper.tex#sec:verification"
+      ],
+      "assumptions": "Zeros of I on the closed interval D = [0, 99/100].",
+      "conclusion": "I has a unique zero beta in D, with 9481/10000 < beta < 9489/10000 and ordinary derivative I'(beta) > 0 (simple root).",
+      "evidence_type": "Continuity, opposite signs, strict monotonicity, positive derivative at interior root, plus archived Lean 4.35.0 proof check",
+      "evidence_files": [
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "C4",
+      "locations": [
+        "paper.tex#thm:main"
+      ],
+      "assumptions": "beta is the unique zero of I in D and b in D = [0, 99/100].",
+      "conclusion": "I(b) < 0 on [0, beta), I(beta) = 0, and I(b) > 0 on (beta, 99/100]. Thus the rays in D with negative complete affine null-energy integral are precisely 0 <= b < beta.",
+      "evidence_type": "Sign witnesses on complete rays and strict monotonicity"
+    },
+    {
+      "id": "C5",
+      "locations": [
+        "paper.tex#sec:verification"
+      ],
+      "assumptions": "Archived Lean 4.35.0 check of the physical integral on D = [0, 99/100] and outer bracket (9481/10000, 9489/10000).",
+      "conclusion": "There exists r in (9481/10000, 9489/10000) intersecting D such that I(r)=0, deriv I r != 0, and every y in D with I(y)=0 satisfies y=r, depending only on standard axioms [propext, Classical.choice, Quot.sound].",
+      "evidence_type": "Saved Lean 4.35.0 type and axiom check output",
+      "evidence_files": [
+        "VERIFICATION-RECORD.md"
+      ]
+    },
+    {
+      "id": "C6",
+      "locations": [
+        "paper.tex#app:charts"
+      ],
+      "assumptions": "Split [0, infinity) at l=1 into inner chart t=l in [0,1] and outer chart t=1/l in [0,1], enclosing each cell on the 2^-48 dyadic lattice.",
+      "conclusion": "Multiplying the summed integer interval endpoints across both charts by 2/(n * 2^48) rigorously encloses the full two-sided affine integral I(b), including the infinite tail.",
+      "evidence_type": "Change of variables, outward-rounded interval arithmetic, monotonicity of integration",
+      "evidence_files": [
+        "quadrature.py"
+      ]
+    },
+    {
+      "id": "C7",
+      "locations": [
+        "paper.tex#app:quartiles"
+      ],
+      "assumptions": "Quarter points p = 9483/10000 and s = 9487/10000 on the 2^-48 lattice with n in {4096, 8192} equal cells per chart.",
+      "conclusion": "At n=4096 both enclosures straddle zero. At n=8192, I(p) <= -1774277048967201 / 2^60 < 0 and I(s) >= 1714455932428921 / 2^60 > 0.",
+      "evidence_type": "Exact rational interval certificates replayed from scratch by quadrature.py and check_packet.py",
+      "evidence_files": [
+        "certificates/left/certificate.json",
+        "certificates/right/certificate.json",
+        "check_packet.py",
+        "quadrature.py"
+      ]
+    },
+    {
+      "id": "C8",
+      "locations": [
+        "paper.tex#sec:root",
+        "paper.tex#app:quartiles"
+      ],
+      "assumptions": "Continuity and uniqueness of the zero beta of I on D together with strict opposite signs from C7.",
+      "conclusion": "9483/10000 < beta < 9487/10000, halving the bracket width from 1/1250 to 1/2500.",
+      "evidence_type": "Intermediate value theorem and strict monotonicity"
+    },
+    {
+      "id": "C9",
+      "locations": [
+        "paper.tex#sec:derivative"
+      ],
+      "assumptions": "x = b^2 in [0, (99/100)^2] and affine density f(l, x).",
+      "conclusion": "Uniformly for |l| >= 1, |f(l,x)| = O(|l|^-6) and |f_x(l,x)| = O(|l|^-8), giving integrable majorants independent of x.",
+      "evidence_type": "Explicit uniform bounds using 1 - xv >= 199/10000"
+    },
+    {
+      "id": "C10",
+      "locations": [
+        "paper.tex#app:quartiles"
+      ],
+      "assumptions": "Boundary stress tests at b=0 and at the quarter-point enclosure endpoints.",
+      "conclusion": "I'_+(0)=0 despite J'_+(0)>0; weakening the left n=8192 upper bound to 0 (or the right lower bound to 0) fails to establish strict inequality p < beta (or beta < s).",
+      "evidence_type": "Exact boundary counterexamples"
+    }
+  ],
+  "not_claimed": [
+    "Whether rays on the positive side (b > beta) are achronal.",
+    "The sign, root count, or simplicity of I(b) outside D = [0, 99/100] (including b -> 1- and turning rays b > 1).",
+    "Other throat exponents m != 4 or non-ultrastatic wormhole metrics."
+  ],
+  "remaining_obligations": [
+    "To transfer the narrower quarter-point bracket (9483/10000, 9487/10000) directly inside Lean, a bridge lemma identifying the two-chart cell density with the Lean physical affine density is still required; in this release that change of variables is proved analytically in Appendix A and checked numerically by exact rational interval replay."
+  ]
+}
